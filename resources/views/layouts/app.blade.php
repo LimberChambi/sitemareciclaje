@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BasureroInt - Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <nav class="bg-white shadow p-4 mb-6">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="/" class="font-bold" style="display:flex;align-items:center;gap:12px;align-items:center">
+                <div style="width:48px;height:48px;border-radius:50%;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center">
+                    <img src="/images/logo.png" alt="RECYGO" title="RECYGO" style="width:44px;height:44px;object-fit:cover;display:block" onerror="this.style.display='none'">
+                </div>
+                <span>RECYGO</span>
+            </a>
+            <div class="flex items-center space-x-4">
+                @auth
+                    <div class="text-sm">Bienvenido, {{ auth()->user()->name }}</div>
+                    @if(method_exists(auth()->user(), 'hasRole') && auth()->user()->hasRole('admin'))
+                        <a href="/admin/users" class="px-3 py-1 bg-blue-600 text-white rounded">Panel admin</a>
+                    @endif
+                    <form method="POST" action="{{ route('logout') }}" style="display:inline">
+                        @csrf
+                        <button class="px-3 py-1 bg-red-600 text-white rounded">Salir</button>
+                    </form>
+                @else
+                    <a href="/login" class="mr-2">Iniciar sesión</a>
+                    <a href="/register">Registrarse</a>
+                @endauth
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto">
+        @yield('content')
+    </main>
+</body>
+</html>

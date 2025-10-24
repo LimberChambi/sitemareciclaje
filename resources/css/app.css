@@ -1,0 +1,59 @@
+/* App CSS: simple utility-like rules to replace Tailwind usage */
+:root{
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --primary: #10b981;
+  --accent: #16a34a;
+  --shadow: rgba(15, 23, 42, 0.06);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  font-family: Arial, Helvetica, sans-serif;
+  color:#111827;
+}
+.container{max-width:1200px;margin:0 auto;padding:1.5rem}
+.grid{display:grid;gap:1rem}
+.grid-cols-12{grid-template-columns:repeat(12,1fr)}
+.col-span-9{grid-column:span 9}
+.col-span-3{grid-column:span 3}
+.rounded-lg{border-radius:8px}
+.shadow{box-shadow:0 6px 18px var(--shadow)}
+.bg-white{background:var(--card)}
+.p-4{padding:1rem}
+.p-6{padding:1.5rem}
+.text-sm{font-size:0.9rem;color:var(--muted)}
+.font-bold{font-weight:700}
+.text-2xl{font-size:1.5rem}
+.flex{display:flex;align-items:center}
+.justify-between{justify-content:space-between}
+.items-center{align-items:center}
+.rounded-full{border-radius:9999px}
+.inline-flex{display:inline-flex;align-items:center}
+.btn-green{background:var(--primary);color:white;padding:0.5rem 1rem;border-radius:8px;border:none}
+.btn-primary{background:var(--primary);color:white;padding:0.5rem 1rem;border-radius:8px;border:none}
+.badge{display:inline-block;padding:0.2rem 0.5rem;border-radius:6px;background:#ecfdf5;color:#065f46;font-weight:600}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{padding:0.5rem;text-align:left;border-bottom:1px solid #eef2f6}
+.mt-2{margin-top:0.5rem}
+.mb-4{margin-bottom:1rem}
+.mb-6{margin-bottom:1.5rem}
+.text-xs{font-size:0.8rem;color:#9ca3af}
+.text-slate-900{color:#0f172a}
+.overflow-x-auto{overflow-x:auto}
+
+/* small helpers */
+.flex-col{display:flex;flex-direction:column}
+.gap-3{gap:0.75rem}
+
+/* time tracker */
+.time-actions button{width:40px;height:40px;border-radius:9999px;border:none}
+
+/* responsive */
+@media (max-width:900px){
+  .grid-cols-12{grid-template-columns:repeat(6,1fr)}
+  .col-span-9{grid-column:span 6}
+  .col-span-3{display:none}
+}
